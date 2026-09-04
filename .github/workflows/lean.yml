@@ -12,15 +12,16 @@ jobs:
   build-and-audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build pinned Lean project
         uses: leanprover/lean-action@v1
 
-      - name: Reject proof placeholders and project axioms
+      - name: Reject Lean warnings, proof placeholders, and project axioms
         shell: bash
         run: |
-          if grep -R -n -E '(^|[[:space:]])(sorry|admit|axiom)[[:space:]]|sorryAx' \
+          lake --wfail build
+          if grep -R -n -E '^[[:space:]]*((private|protected)[[:space:]]+)?(sorry|admit|axiom)([[:space:]]|$)|sorryAx' \
               --include='*.lean' MerelyTrue MerelyTrue.lean \
               AuditFactorialResidues.lean AuditFiniteFieldValueSets.lean; then
             echo 'Found a proof placeholder or a project axiom.'
