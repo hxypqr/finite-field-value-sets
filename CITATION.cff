@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite Xiyu Hu and this repository."
+title: "Lower bounds for some value sets over finite fields: incidence geometry and Bourgain's group expansion theorem"
+type: software
+authors:
+  - family-names: "Hu"
+    given-names: "Xiyu"
+version: 0.1.0
+date-released: 2026-09-05
+license: Apache-2.0
+repository-code: "https://github.com/hxypqr/finite-field-value-sets"
+url: "https://github.com/hxypqr/finite-field-value-sets"

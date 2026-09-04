@@ -1,0 +1,45 @@
+# Lean/Lake build artifacts
+/.lake/
+/build/
+/lake-packages/
+*.olean
+*.ilean
+*.trace
+*.c
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+
+# Local environments and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Paper and local delivery artifacts are intentionally excluded
+paper/
+*.pdf
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+CONTENTS_SHA256.txt
