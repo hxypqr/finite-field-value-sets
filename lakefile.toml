@@ -3,9 +3,15 @@ defaultTargets = ["MerelyTrue"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "v4.29.0"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.32.1"
 
 [[lean_lib]]
 name = "MerelyTrue"
 globs = ["MerelyTrue.+"]
+
+
+[[require]]
+name = "math_collab"
+git = "https://github.com/mrklwk/szemeredi-trotter-lean.git"
+rev = "844228bc6c042e59373888d1b69f4e215d1c00e4"

@@ -1,3 +1,7 @@
+import MerelyTrue.FiniteFieldValueSets.Applications
+import MerelyTrue.FiniteFieldValueSets.Sharpness
+import MerelyTrue.FiniteFieldValueSets.QuotientMain
+import MerelyTrue.FiniteFieldValueSets.SelfPower
 import MerelyTrue.FiniteFieldValueSets.AffineAlgebra
 import MerelyTrue.FiniteFieldValueSets.AffineApplications
 import MerelyTrue.FiniteFieldValueSets.AffineCounting

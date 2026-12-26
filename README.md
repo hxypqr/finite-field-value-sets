@@ -1,123 +1,43 @@
-# Lower Bounds for Value Sets over Finite Fields
+# Lower bounds for value sets over prime fields
 
-Paper and partial Lean 4 formalization by **Xiyu Hu**:
-*Lower bounds for some value sets over finite fields: incidence geometry and
-Bourgain's group expansion theorem* (2026).
+Lean 4 formalization of [Xiyu Hu, *Lower bounds for value sets over prime fields: incidences, expansion, and arithmetic projections*](https://arxiv.org/abs/2609.05652v2). The manuscript is not distributed here.
 
-This private repository currently contains the Lean source and its audit
-documents. The manuscript itself is intentionally not committed here.
+## What the endpoints say
 
-The paper develops two transition principles for value sets over prime fields:
+| Paper | Lean entry point | Mathematical inputs beyond mathlib |
+| --- | --- | --- |
+| Theorem 1.1, self-powers | [SelfPower.theorem_1_1](MerelyTrue/FiniteFieldValueSets/SelfPower.lean) | [KatzTao](MerelyTrue/FiniteFieldValueSets/SelfProjection.lean), a sum–difference theorem for rational slopes |
+| Factorials | [factorial_lower_bound](MerelyTrue/FiniteFieldValueSets/Applications.lean) | None left as hypotheses |
+| Theorem 1.2 (i)–(iv) | [theorem_1_2_i through theorem_1_2_iv](MerelyTrue/FiniteFieldValueSets/Applications.lean) | None left as hypotheses |
+| Theorem 1.3, including exceptional rows | [Quotient.theorem13](MerelyTrue/FiniteFieldValueSets/QuotientMain.lean) | [WarrenWheeler](MerelyTrue/FiniteFieldValueSets/QuotientIncidence.lean), an incidence inequality for separated projective maps |
+| Theorem 3.1, multiplicity estimate, and Proposition 3.5 | [reciprocal_affine](MerelyTrue/FiniteFieldValueSets/Applications.lean) | None left as hypotheses |
+| Translation obstruction | [Obstruction.exponent_constraint](MerelyTrue/FiniteFieldValueSets/Sharpness.lean) | None |
+| Theorem 4.1, including the small-set regime | [Quotient.theorem41](MerelyTrue/FiniteFieldValueSets/QuotientMain.lean) | The same Warren–Wheeler input |
 
-- a reciprocal-affine principle with exponent \(8/15\);
-- a Möbius-transition principle that exceeds the square-root scale by an
-  absolute exponent \(\eta>0\).
+The factorial theorem is valid for **every prime**, including 2. With $A_p=\{n! \bmod p:1\le n<p\}$, Lean proves
 
-Applications include factorial residues, arithmetic Pochhammer products,
-Gaussian \(q\)-factorials, derangement numbers, ordered subsets, rows of
-Pascal's triangle, Catalan numbers, and central binomial coefficients.
+$$p^6 \le 99^3 |A_p|^{11}.$$
 
-The project is pinned to Lean `v4.29.0` and Mathlib `v4.29.0`.
+[Lewko.lean](MerelyTrue/FiniteFieldValueSets/Lewko.lean) connects the actual transition graphs to a formal proof of the subcritical incidence bound. The other four applications use its full prime-field counterpart via a layer sum and concavity. The reciprocal-affine endpoint provides both $L^6\le343\mu m^{11}$ and $L^8\le343\mu m^{15}$. No conjectural incidence proposition occurs among the hypotheses of these endpoints. The older conditional proofs remain available for comparison.
 
-> **Formalization status:** partial. The internal finite algebra, counting,
-> transition, projective-action, subgroup-escape, and exponent-arithmetic
-> layers are kernel checked. Deep results from incidence geometry and group
-> expansion remain explicit external hypotheses. The repository therefore
-> does not claim an unconditional Lean proof of every theorem in the paper.
+The self-power proof constructs the small prime of large order and the integer lift internally. The exponent uses the root of the cubic in the manuscript. The explicit projective estimates give $43/84$ and $20/39$, with $\eta=1/84$ admissible in the stated maximum. The older independent expansion route is also retained. A theorem taking an external result as an argument verifies an implication. Its axiom report does not prove that argument.
 
-## Checked theorem architecture
+## Reproducing the checks
 
-The reciprocal-affine branch is formalized through the cleared-power theorem
-`affine_cleared_eight_fifteenths`. It combines transition counts, quotient
-multiplicity, Cartesian-product incidence aggregation, and the final
-eighth-versus-fifteenth-power inequality.
+Use Python 3, Git, and elan. The project pins Lean and mathlib to v4.32.1. Run from the repository root.
 
-The Möbius branch is formalized through `mobius_value_set_power_saving` and
-the ratio-dynamics bridge `ratio_dynamics_value_set_power_saving`. It includes
-matrix algebra, poles and the point at infinity, projective evaluation fibers,
-subgroup escape, incidence aggregation, and the final power-saving step.
-
-## Kernel-checked scope
-
-- finite transition sets and their exact counting identities;
-- finite Cauchy--Schwarz and second-moment rearrangements;
-- reciprocal-affine maps, inverses, line quotients, and multiplicity bounds;
-- affine incidence aggregation and the cleared \(8/15\) exponent arithmetic;
-- Möbius matrix algebra and projective action, including poles and infinity;
-- evaluation-fiber bounds and the internal subgroup-escape reduction;
-- the cleared \(1/2+\eta\) value-set conclusion, conditional on the external
-  Bourgain specialization;
-- ratio-dynamics bridges from structured sequences to Möbius transitions;
-- key identities and local counting for the concrete sequence applications;
-- characteristic-two boundary checks and the corrected odd-characteristic
-  statements;
-- reuse of the six previously checked factorial-residue modules.
-
-All Lean source files are free of `sorry`, `admit`, `sorryAx`, and
-project-defined `axiom` declarations.
-
-## Honest external boundary
-
-The project represents cited results as exact propositions or explicit theorem
-parameters. In particular, it does not formalize the proofs of the underlying
-Stevens--de Zeeuw incidence theorem, Bourgain's expansion-based incidence
-theorem, the required Dickson-classification consequences, or perfectness of
-the relevant special linear groups.
-
-The two main numerical conclusions are checked conditional assemblies: a
-caller must supply the corresponding external incidence input. Several
-sequence modules establish their algebraic identities and local transition
-counts without yet assembling every application into a final unconditional
-top-level theorem.
-
-See [the formalization status](FORMALIZATION_STATUS.md) and
-[the external-theorem audit](EXTERNAL_THEOREM_AUDIT.md) for the precise trust
-boundary.
-
-## Repository layout
-
-- `MerelyTrue/FiniteFieldValueSets/`: 15 modules for the new formalization;
-- `MerelyTrue/FiniteFieldValueSets.lean`: unified import for those modules;
-- `MerelyTrue/FactorialResidues/`: six reused factorial-residue modules;
-- `AuditFiniteFieldValueSets.lean`: representative kernel-axiom audit;
-- `FORMALIZATION_STATUS.md`: theorem-by-theorem coverage report;
-- `DEPENDENCY_MAP.md`: dependency map for the affine and Möbius branches;
-- `EXTERNAL_THEOREM_AUDIT.md`: statement and trust-boundary audit;
-- `MATHEMATICAL_CORRECTIONS.md`: corrections exposed by formalization;
-- `VERIFICATION.md`: reproducible build and audit record.
-
-## Build and audit
-
-```powershell
-lake build MerelyTrue.FiniteFieldValueSets
-lake env lean AuditFiniteFieldValueSets.lean
-```
-
-For the complete library, run:
-
-```powershell
+```sh
+python scripts/prepare_incidence.py
+lake exe cache get
 lake build
+lake env lean Audit.lean
+lake env lean --run Replay.lean
 ```
 
-The checked `lean-toolchain` and `lake-manifest.json` fix the Lean and Mathlib
-versions used by the project.
+The preparation script checks out [M. Lewko's formalization](https://github.com/mrklwk/szemeredi-trotter-lean/tree/844228bc6c042e59373888d1b69f4e215d1c00e4) as a separate Lake dependency. It checks the revision, adapts a polynomial import and two coefficient rewrites, and removes a redundant tactic. Lake may warn about local changes to this checkout. Its statements are unchanged. The external project retains its own [AGPL-3.0 license](https://github.com/mrklwk/szemeredi-trotter-lean/blob/844228bc6c042e59373888d1b69f4e215d1c00e4/LICENSE).
 
-## Repository standard
+[Audit.lean](Audit.lean) traverses the project and the imported incidence proof, rejecting axioms outside `propext`, `Classical.choice`, and `Quot.sound`. [Replay.lean](Replay.lean) collects the logical declarations of both projects and rechecks them in a fresh mathlib environment. The older audit documents describe the earlier implementation.
 
-The repository follows the same reproducibility pattern as the author's other
-Lean projects: the toolchain and dependency manifest are committed, the Lean
-source is licensed under Apache 2.0, and GitHub Actions builds the project,
-rejects proof placeholders and project axioms, and audits representative main
-declarations for `sorryAx`.
+## Credits
 
-## AI assistance disclosure
-
-OpenAI's ChatGPT/Codex assisted with exploratory proof development, algebraic
-and literature checks, exposition, LaTeX preparation, and the Lean
-formalization. The AI system is not an author. Xiyu Hu is the sole author and
-assumes responsibility for the mathematical content.
-
-## Licensing
-
-The Lean source is licensed under the [Apache License 2.0](LICENSE). No
-manuscript source or compiled manuscript is included in this repository.
+Paper author: Xiyu Hu. The Lean development and verification tooling were produced with substantial AI assistance. The external incidence formalization is credited separately above.
