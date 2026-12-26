@@ -9,6 +9,12 @@ example (p : ℕ) [Fact p.Prime] :
 #print axioms IncidenceBounds.prime_field
 #print axioms IncidenceBounds.subcritical
 #print axioms MerelyTrue.SelfPower.theorem_1_1
+#print axioms MerelyTrue.SelfPower.higher_powers
+#print axioms MerelyTrue.SelfPower.local_intervals
+#print axioms MerelyTrue.SelfPower.self_cosets
+#print axioms Coset.ratio_cosets
+#print axioms Coset.joint_subgroup
+#print axioms Obstruction.exponent_constraint
 #print axioms reciprocal_affine
 #print axioms factorial_lower_bound
 #print axioms theorem_1_2_i

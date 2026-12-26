@@ -10,6 +10,8 @@ Lean 4 formalization of [Xiyu Hu, *Lower bounds for value sets over prime fields
 | Factorials | [factorial_lower_bound](MerelyTrue/FiniteFieldValueSets/Applications.lean) | None left as hypotheses |
 | Theorem 1.2 (i)–(iv) | [theorem_1_2_i through theorem_1_2_iv](MerelyTrue/FiniteFieldValueSets/Applications.lean) | None left as hypotheses |
 | Theorem 1.3, including exceptional rows | [Quotient.theorem13](MerelyTrue/FiniteFieldValueSets/QuotientMain.lean) | [WarrenWheeler](MerelyTrue/FiniteFieldValueSets/QuotientIncidence.lean), an incidence inequality for separated projective maps |
+| Theorem 1.4 (i), self-powers in cosets | [SelfPower.self_cosets](MerelyTrue/FiniteFieldValueSets/SelfCosets.lean) | Katz–Tao and [Pólya–Vinogradov](MerelyTrue/FiniteFieldValueSets/SelfCharacters.lean) |
+| Theorem 1.4 (ii), ratio recurrences in cosets | [Coset.ratio_cosets](MerelyTrue/FiniteFieldValueSets/CosetApplications.lean) | [Incomplete Weil bound](MerelyTrue/FiniteFieldValueSets/CosetWeil.lean) and Warren–Wheeler |
 | Theorem 3.1, multiplicity estimate, and Proposition 3.5 | [reciprocal_affine](MerelyTrue/FiniteFieldValueSets/Applications.lean) | None left as hypotheses |
 | Translation obstruction | [Obstruction.exponent_constraint](MerelyTrue/FiniteFieldValueSets/Sharpness.lean) | None |
 | Theorem 4.1, including the small-set regime | [Quotient.theorem41](MerelyTrue/FiniteFieldValueSets/QuotientMain.lean) | The same Warren–Wheeler input |
@@ -19,6 +21,8 @@ The factorial theorem is valid for **every prime**, including 2. With $A_p=\{n! 
 $$p^6 \le 99^3 |A_p|^{11}.$$
 
 [Lewko.lean](MerelyTrue/FiniteFieldValueSets/Lewko.lean) connects the actual transition graphs to a formal proof of the subcritical incidence bound. The other four applications use its full prime-field counterpart via a layer sum and concavity. The reciprocal-affine endpoint provides both $L^6\le343\mu m^{11}$ and $L^8\le343\mu m^{15}$. No conjectural incidence proposition occurs among the hypotheses of these endpoints. The older conditional proofs remain available for comparison.
+
+Section 2 also covers [higher powers](MerelyTrue/FiniteFieldValueSets/SelfHigher.lean), [long intervals](MerelyTrue/FiniteFieldValueSets/SelfLocal.lean), and the [finite-slope digit obstruction](MerelyTrue/FiniteFieldValueSets/SelfDigits.lean). The [joint-coset estimate](MerelyTrue/FiniteFieldValueSets/CosetSubgroup.lean) uses concrete subgroups of the unit group. The shift argument, non-power certificate, and character expansion are checked internally.
 
 The self-power proof constructs the small prime of large order and the integer lift internally. The exponent uses the root of the cubic in the manuscript. The explicit projective estimates give $43/84$ and $20/39$, with $\eta=1/84$ admissible in the stated maximum. The older independent expansion route is also retained. A theorem taking an external result as an argument verifies an implication. Its axiom report does not prove that argument.
 
@@ -40,4 +44,4 @@ The preparation script checks out [M. Lewko's formalization](https://github.com/
 
 ## Credits
 
-Paper author: Xiyu Hu. The Lean development and verification tooling were produced with substantial AI assistance. The external incidence formalization is credited separately above.
+The paper is by Xiyu Hu. The Lean development and verification tooling were produced with substantial AI assistance. The external incidence formalization is credited separately above.

@@ -1,3 +1,8 @@
+import MerelyTrue.FiniteFieldValueSets.CosetApplications
+import MerelyTrue.FiniteFieldValueSets.SelfDigits
+import MerelyTrue.FiniteFieldValueSets.SelfHigher
+import MerelyTrue.FiniteFieldValueSets.SelfLocal
+import MerelyTrue.FiniteFieldValueSets.SelfCosets
 import MerelyTrue.FiniteFieldValueSets.Applications
 import MerelyTrue.FiniteFieldValueSets.Sharpness
 import MerelyTrue.FiniteFieldValueSets.QuotientMain
