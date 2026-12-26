@@ -1,3 +1,5 @@
+> **Earlier proof routes.** The material below documents the initial implementation. The current v2 results use the quantitative route and the checked incidence theorem. See the [endpoint table](README.md) for the current dependencies.
+
 # Proof dependency map
 
 The development has two parallel transition-quotient pipelines.  Green nodes

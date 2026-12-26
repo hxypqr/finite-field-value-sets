@@ -1,3 +1,16 @@
+# External inputs for the four v2 main theorems
+
+| Input | Exact type | Used by |
+| --- | --- | --- |
+| Katz–Tao | [KatzTao](MerelyTrue/FiniteFieldValueSets/SelfProjection.lean) supplies finite rational slopes and a uniform projection bound for every exponent above the cubic threshold. | 1.1 and 1.4(i) |
+| Pólya–Vinogradov | [PolyaVinogradov](MerelyTrue/FiniteFieldValueSets/SelfCharacters.lean) bounds nonprincipal multiplicative character sums on intervals of nonzero residues. | 1.4(i) |
+| Warren–Wheeler | [WarrenWheeler](MerelyTrue/FiniteFieldValueSets/QuotientIncidence.lean) gives a tenth-power bound for a rectangular grid and a separated family of determinant-one representatives. | 1.3 and 1.4(ii) |
+| Incomplete Weil estimate | [IncompleteWeil](MerelyTrue/FiniteFieldValueSets/CosetWeil.lean) bounds interval sums of shifted rational products with a nonzero divisor residue. This input includes the completion step. | 1.4(ii) |
+
+Theorem 1.2 and the factorial bound require none of these inputs. The two Lewko incidence theorems used there are imported proofs and participate in kernel replay. The explicit projective exponents suffice for the current Theorem 1.3.
+
+> **Earlier proof routes.** The material below documents the initial implementation. The current v2 results use the quantitative route and the checked incidence theorem. See the [endpoint table](README.md) for the current dependencies.
+
 # External theorem audit
 
 This note identifies the results that are intentionally outside the proved

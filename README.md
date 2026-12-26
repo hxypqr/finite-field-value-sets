@@ -13,8 +13,13 @@ Lean 4 formalization of [Xiyu Hu, *Lower bounds for value sets over prime fields
 | Theorem 1.4 (i), self-powers in cosets | [SelfPower.self_cosets](MerelyTrue/FiniteFieldValueSets/SelfCosets.lean) | Katz–Tao and [Pólya–Vinogradov](MerelyTrue/FiniteFieldValueSets/SelfCharacters.lean) |
 | Theorem 1.4 (ii), ratio recurrences in cosets | [Coset.ratio_cosets](MerelyTrue/FiniteFieldValueSets/CosetApplications.lean) | [Incomplete Weil bound](MerelyTrue/FiniteFieldValueSets/CosetWeil.lean) and Warren–Wheeler |
 | Theorem 3.1, multiplicity estimate, and Proposition 3.5 | [reciprocal_affine](MerelyTrue/FiniteFieldValueSets/Applications.lean) | None left as hypotheses |
+| Weighted bound of Theorem 3.1 | [affine_weighted](MerelyTrue/FiniteFieldValueSets/WeightedAffine.lean) | None |
+| Grid obstruction | [grid_obstruction](MerelyTrue/FiniteFieldValueSets/GridObstruction.lean) | None |
 | Translation obstruction | [Obstruction.exponent_constraint](MerelyTrue/FiniteFieldValueSets/Sharpness.lean) | None |
 | Theorem 4.1, including the small-set regime | [Quotient.theorem41](MerelyTrue/FiniteFieldValueSets/QuotientMain.lean) | The same Warren–Wheeler input |
+| Section 6, probability and covering | [Model.cover_probabilities](MerelyTrue/FiniteFieldValueSets/ModelDensity.lean) | None |
+| Section 6, legal windows | [Windows.local_windows](MerelyTrue/FiniteFieldValueSets/Windows.lean) and [Windows.three_windows](MerelyTrue/FiniteFieldValueSets/WindowsThree.lean) | None |
+| Section 6, finite self-power model | [Model.counter_self and Model.exists_counter_self](MerelyTrue/FiniteFieldValueSets/ModelCounter.lean) | None |
 
 The factorial theorem is valid for **every prime**, including 2. With $A_p=\{n! \bmod p:1\le n<p\}$, Lean proves
 
@@ -40,7 +45,7 @@ lake env lean --run Replay.lean
 
 The preparation script checks out [M. Lewko's formalization](https://github.com/mrklwk/szemeredi-trotter-lean/tree/844228bc6c042e59373888d1b69f4e215d1c00e4) as a separate Lake dependency. It checks the revision, adapts a polynomial import and two coefficient rewrites, and removes a redundant tactic. Lake may warn about local changes to this checkout. Its statements are unchanged. The external project retains its own [AGPL-3.0 license](https://github.com/mrklwk/szemeredi-trotter-lean/blob/844228bc6c042e59373888d1b69f4e215d1c00e4/LICENSE).
 
-[Audit.lean](Audit.lean) traverses the project and the imported incidence proof, rejecting axioms outside `propext`, `Classical.choice`, and `Quot.sound`. [Replay.lean](Replay.lean) collects the logical declarations of both projects and rechecks them in a fresh mathlib environment. The older audit documents describe the earlier implementation.
+[Audit.lean](Audit.lean) traverses the project and the imported incidence proof, rejecting axioms outside `propext`, `Classical.choice`, and `Quot.sound`. [Replay.lean](Replay.lean) collects the logical declarations of both projects and rechecks them in a fresh mathlib environment. See [Verification.txt](Verification.txt) for the audit output, [Formalization status](FORMALIZATION_STATUS.md) for the proof routes, and [External theorem audit](EXTERNAL_THEOREM_AUDIT.md) for the remaining hypotheses.
 
 ## Credits
 

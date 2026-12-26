@@ -15,6 +15,15 @@ example (p : ℕ) [Fact p.Prime] :
 #print axioms Coset.ratio_cosets
 #print axioms Coset.joint_subgroup
 #print axioms Obstruction.exponent_constraint
+#print axioms MerelyTrue.SelfPower.exponent_obstruction
+#print axioms affine_weighted
+#print axioms grid_obstruction
+#print axioms Model.probability_all
+#print axioms Model.probability_half
+#print axioms Windows.local_windows
+#print axioms Windows.three_windows
+#print axioms Model.counter_self
+#print axioms Model.exists_counter_self
 #print axioms reciprocal_affine
 #print axioms factorial_lower_bound
 #print axioms theorem_1_2_i

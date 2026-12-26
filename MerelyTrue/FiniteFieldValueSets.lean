@@ -1,3 +1,7 @@
+import MerelyTrue.FiniteFieldValueSets.WeightedAffine
+import MerelyTrue.FiniteFieldValueSets.GridObstruction
+import MerelyTrue.FiniteFieldValueSets.WindowsThree
+import MerelyTrue.FiniteFieldValueSets.ModelCounter
 import MerelyTrue.FiniteFieldValueSets.CosetApplications
 import MerelyTrue.FiniteFieldValueSets.SelfDigits
 import MerelyTrue.FiniteFieldValueSets.SelfHigher

@@ -1,0 +1,36 @@
+Lean 4.32.1 / mathlib v4.32.1
+Local build with a revision-matched mathlib cache and the prepared Lewko checkout.
+
+Build completed successfully (8780 jobs).
+'IncidenceBounds.prime_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceBounds.subcritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.SelfPower.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.SelfPower.higher_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.SelfPower.local_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.SelfPower.self_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Coset.ratio_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Coset.joint_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Obstruction.exponent_constraint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MerelyTrue.SelfPower.exponent_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.affine_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.grid_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Model.probability_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Model.probability_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Windows.local_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Windows.three_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Model.counter_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Model.exists_counter_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.reciprocal_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.factorial_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.theorem_1_2_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.theorem_1_2_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.theorem_1_2_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.theorem_1_2_iv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Quotient.theorem41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerelyTrue.FiniteFieldValueSets.Quotient.theorem13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 124 modules and 2139 declarations, including 1654 theorem declarations (generated declarations included).
+All axiom dependencies belong to [propext, Classical.choice, Quot.sound].
+Replaying 2124 logical declarations from 124 modules, excluding 0 generated helpers.
+Kernel replay into mathlib succeeded, including MerelyTrue.FiniteFieldValueSets.factorial_lower_bound.
