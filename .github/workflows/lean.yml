@@ -16,10 +16,14 @@ jobs:
       - name: Prepare the separate pinned incidence dependency
         run: python3 scripts/prepare_incidence.py
       - uses: leanprover/lean-action@v1
+        with:
+          # Archiving the entire Lake tree can exhaust the hosted runner disk.
+          use-github-cache: "false"
+          use-mathlib-cache: "true"
+          build: "true"
       - name: Check proof dependencies and replay the kernel
         shell: bash
         run: |
           set -eo pipefail
-          lake build
           lake env lean Audit.lean
           lake env lean --run Replay.lean
